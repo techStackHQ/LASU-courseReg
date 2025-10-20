@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LASU Course Registration Portal</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="page active" id="landingPage">
+        <div class="landing-container">
+            <div class="container">
+                <div class="info-section">
+                    <div class="logo"><img src="lasu-photos/lasu_logo copy.png"> </div>
+                    <h1>Welcome to LASU Course Registration Portal</h1>
+                    <p>Register your courses online with ease and track your academic progress throughout the semester.</p>
+                    <ul class="feature-list">
+                        <li>Quick and secure registration</li>
+                        <li>View available courses</li>
+                        <li>Track registration status</li>
+                        <li>Download registration slip</li>
+                    </ul>
+                </div>
+
+                <div class="form-section">
+                    <!-- Login Form -->
+                    <div class="form-container active" id="loginForm">
+                        <h2>Login</h2>
+                        <p class="subtitle">Access your student portal</p>
+                        
+                        <div class="alert alert-error" id="loginError"></div>
+                        
+                        <form onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label for="loginMatric">Matric Number</label>
+                                <input type="text" id="loginMatric" placeholder="e.g., 190101001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            </div>
+                            <button type="submit" class="btn">Login</button>
+                        </form>
+                        
+                        <p class="toggle-text">
+                            Don't have an account? 
+                            <a class="toggle-link" onclick="toggleForm('signup')">Create Account</a>
+                        </p>
+                    </div>
+
+                    <!-- Signup Form -->
+                    <div class="form-container" id="signupForm">
+                        <h2>Create Account</h2>
+                        <p class="subtitle">Register as a new student</p>
+                        
+                        <div class="alert alert-success" id="signupSuccess"></div>
+                        <div class="alert alert-error" id="signupError"></div>
+                        
+                        <form onsubmit="handleSignup(event)">
+                            <div class="form-group">
+                                <label for="signupName">Full Name</label>
+                                <input type="text" id="signupName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupMatric">Matric Number</label>
+                                <input type="text" id="signupMatric" placeholder="e.g., 190101001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupEmail">Email Address</label>
+                                <input type="email" id="signupEmail" placeholder="student@lasu.edu.ng" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupLevel">Level</label>
+                                <select id="signupLevel" required>
+                                    <option value="">Select Level</option>
+                                    <option value="100">100 Level</option>
+                                    <option value="200">200 Level</option>
+                                    <option value="300">300 Level</option>
+                                    <option value="400">400 Level</option>
+                                    <option value="500">500 Level</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupPassword">Password</label>
+                                <input type="password" id="signupPassword" placeholder="Create a password" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="signupConfirmPassword">Confirm Password</label>
+                                <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                            </div>
+                            <button type="submit" class="btn">Create Account</button>
+                        </form>
+                        
+                        <p class="toggle-text">
+                            Already have an account? 
+                            <a class="toggle-link" onclick="toggleForm('login')">Login</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="page" id="dashboardPage">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <h2 id="userName">Welcome</h2>
+                    <p id="userDetails"></p>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="registration-container">
+                <h2 style="margin-bottom: 10px;">Course Registration</h2>
+                <p class="subtitle">Select your courses for the semester</p>
+
+                <div class="semester-tabs">
+                    <button class="tab active" onclick="switchSemester('rain')">Rain Semester</button>
+                    <button class="tab" onclick="switchSemester('harmattan')">Harmattan Semester</button>
+                </div>
+
+                <!-- Rain Semester -->
+                <div class="semester-content active" id="rainSemester">
+                    <div class="course-grid" id="rainCourses"></div>
+                    <div class="summary" id="rainSummary">
+                        <div class="summary-row">
+                            <span>Selected Courses:</span>
+                            <span id="rainCount">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total Units:</span>
+                            <span id="rainUnits">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-submit" onclick="submitRegistration('rain')">Submit Registration</button>
+                </div>
+
+                <!-- Harmattan Semester -->
+                <div class="semester-content" id="harmattanSemester">
+                    <div class="course-grid" id="harmattanCourses"></div>
+                    <div class="summary" id="harmattanSummary">
+                        <div class="summary-row">
+                            <span>Selected Courses:</span>
+                            <span id="harmattanCount">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total Units:</span>
+                            <span id="harmattanUnits">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-submit" onclick="submitRegistration('harmattan')">Submit Registration</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const accounts = {};
+        let currentUser = null;
+        const selectedCourses = {
+            rain: new Set(),
+            harmattan: new Set()
+        };
+
+        const courses = {
+            rain: [
+                { code: 'CSC 401', title: 'Algorithm Design and Analysis', units: 3 },
+                { code: 'CSC 402', title: 'Operating Systems', units: 3 },
+                { code: 'CSC 403', title: 'Database Management Systems', units: 4 },
+                { code: 'CSC 404', title: 'Computer Networks', units: 3 },
+                { code: 'CSC 405', title: 'Software Engineering', units: 3 },
+                { code: 'CSC 406', title: 'Artificial Intelligence', units: 3 },
+                { code: 'CSC 407', title: 'Compiler Construction', units: 3 }
+            ],
+            harmattan: [
+                { code: 'CSC 408', title: 'Computer Graphics', units: 3 },
+                { code: 'CSC 409', title: 'Theory of Computation', units: 3 },
+                { code: 'CSC 410', title: 'Distributed Systems', units: 3 },
+                { code: 'CSC 411', title: 'Machine Learning', units: 4 },
+                { code: 'CSC 412', title: 'Cyber Security', units: 3 },
+                { code: 'CSC 413', title: 'Web Technologies', units: 3 },
+                { code: 'CSC 414', title: 'Mobile Computing', units: 3 }
+            ]
+        };
+
+        function initializeCourses() {
+            renderCourses('rain');
+            renderCourses('harmattan');
+        }
+
+        function renderCourses(semester) {
+            const container = document.getElementById(`${semester}Courses`);
+            container.innerHTML = courses[semester].map(course => `
+                <div class="course-card" onclick="toggleCourse('${semester}', '${course.code}')">
+                    <div class="checkmark">✓</div>
+                    <div class="course-code">${course.code}</div>
+                    <div class="course-title">${course.title}</div>
+                    <div class="course-units">${course.units} Units</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCourse(semester, courseCode) {
+            if (selectedCourses[semester].has(courseCode)) {
+                selectedCourses[semester].delete(courseCode);
+            } else {
+                selectedCourses[semester].add(courseCode);
+            }
+            updateUI(semester);
+        }
+
+        function updateUI(semester) {
+            const cards = document.querySelectorAll(`#${semester}Courses .course-card`);
+            cards.forEach(card => {
+                const code = card.querySelector('.course-code').textContent;
+                if (selectedCourses[semester].has(code)) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            });
+
+            const selectedCount = selectedCourses[semester].size;
+            const totalUnits = Array.from(selectedCourses[semester]).reduce((sum, code) => {
+                const course = courses[semester].find(c => c.code === code);
+                return sum + (course ? course.units : 0);
+            }, 0);
+
+            document.getElementById(`${semester}Count`).textContent = selectedCount;
+            document.getElementById(`${semester}Units`).textContent = totalUnits;
+        }
+
+        function switchSemester(semester) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.semester-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`${semester}Semester`).classList.add('active');
+        }
+
+        function submitRegistration(semester) {
+            if (selectedCourses[semester].size === 0) {
+                alert('Please select at least one course!');
+                return;
+            }
+
+            const courseList = Array.from(selectedCourses[semester]).join(', ');
+            const totalUnits = Array.from(selectedCourses[semester]).reduce((sum, code) => {
+                const course = courses[semester].find(c => c.code === code);
+                return sum + (course ? course.units : 0);
+            }, 0);
+
+            alert(`Registration Successful!\n\nSemester: ${semester.charAt(0).toUpperCase() + semester.slice(1)}\nCourses: ${courseList}\nTotal Units: ${totalUnits}\n\nYour courses have been registered successfully!`);
+        }
+
+        function toggleForm(formType) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            if (formType === 'signup') {
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+            } else {
+                signupForm.classList.remove('active');
+                loginForm.classList.add('active');
+            }
+            
+            clearAlerts();
+        }
+
+        function showAlert(elementId, message) {
+            const alert = document.getElementById(elementId);
+            alert.textContent = message;
+            alert.classList.add('show');
+            
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 5000);
+        }
+
+        function clearAlerts() {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.classList.remove('show');
+            });
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            clearAlerts();
+            
+            const name = document.getElementById('signupName').value;
+            const matric = document.getElementById('signupMatric').value;
+            const email = document.getElementById('signupEmail').value;
+            const level = document.getElementById('signupLevel').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showAlert('signupError', 'Passwords do not match!');
+                return;
+            }
+            
+            if (accounts[matric]) {
+                showAlert('signupError', 'An account with this matric number already exists!');
+                return;
+            }
+            
+            accounts[matric] = {
+                name,
+                email,
+                level,
+                password
+            };
+            
+            showAlert('signupSuccess', 'Account created successfully! You can now login.');
+            
+            event.target.reset();
+            
+            setTimeout(() => {
+                toggleForm('login');
+            }, 2000);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            clearAlerts();
+            
+            const matric = document.getElementById('loginMatric').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!accounts[matric]) {
+                showAlert('loginError', 'Account not found. Please create an account first.');
+                return;
+            }
+            
+            if (accounts[matric].password !== password) {
+                showAlert('loginError', 'Incorrect password!');
+                return;
+            }
+            
+            currentUser = { matric, ...accounts[matric] };
+            showDashboard();
+            
+            event.target.reset();
+        }
+
+        function showDashboard() {
+            document.getElementById('landingPage').classList.remove('active');
+            document.getElementById('dashboardPage').classList.add('active');
+            
+            document.getElementById('userName').textContent = `Welcome, ${currentUser.name}`;
+            document.getElementById('userDetails').textContent = `${currentUser.matric} | Level ${currentUser.level}`;
+        }
+
+        function logout() {
+            currentUser = null;
+            selectedCourses.rain.clear();
+            selectedCourses.harmattan.clear();
+            updateUI('rain');
+            updateUI('harmattan');
+            
+            document.getElementById('dashboardPage').classList.remove('active');
+            document.getElementById('landingPage').classList.add('active');
+        }
+
+        initializeCourses();
+    </script>
+</body>
+</html>
